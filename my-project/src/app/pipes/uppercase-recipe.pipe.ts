@@ -2,10 +2,11 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'uppercaseRecipe',
-  standalone: true
+  standalone:true
 })
 export class UppercaseRecipePipe implements PipeTransform {
-  transform(value: string): string {
+
+ transform(value: string): string {
     return value.toUpperCase();
   }
 }

@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { Recipe } from "../Interface/Recipe.interface";
 import { Observable } from "rxjs";
+import { Recipe } from "../interface/Recipe.interface";
 
 @Injectable({providedIn: "root"})
 
@@ -18,4 +18,5 @@ export class RecipeService {
     add(recipe:Recipe):Observable<Recipe>{
       return this.http.post<Recipe>(this.url, recipe);
     }
+    
 }

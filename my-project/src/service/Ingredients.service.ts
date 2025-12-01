@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core"; 
 import { Observable } from "rxjs"
-import { Ingredients } from "../Interface/Ingredients.interface";
+import { Ingredients } from "../interface/Ingredients.interface";
 
 
 @Injectable ({providedIn: 'root'})
@@ -16,7 +16,7 @@ get():Observable<Ingredients[]>{
    return this.http.get<Ingredients[]>(this.url);
 }
 
-post(ingredients: Ingredients):Observable<Ingredients>{
+post(ingredients:Ingredients):Observable<Ingredients>{
 return this.http.post<Ingredients>(this.url,ingredients);
 }
 

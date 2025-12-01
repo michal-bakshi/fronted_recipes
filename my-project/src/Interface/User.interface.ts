@@ -1,9 +1,10 @@
-export interface User {
+export interface User{
+ code:number
+firsName :string
 
-   id: number;
-   firstName:string;
-   lastName:string;
-   email:string;
-  password:string;
-   
+ lastName:string
+
+email :string
+
+password:string
 }

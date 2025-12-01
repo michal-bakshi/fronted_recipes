@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
-import { NavigationCancel, RouterOutlet } from '@angular/router';
 import { NavComponent } from '../components/nav/nav.component';
-
+import { NavigationCancel, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -10,5 +9,5 @@ import { NavComponent } from '../components/nav/nav.component';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'my-project';
+  title = 'myp';
 }

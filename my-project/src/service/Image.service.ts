@@ -6,7 +6,7 @@ import { map, Observable } from "rxjs";
 
 export class ImageService {
 
-    url:string="https://localhost:7076/api/Images/image"
+    url:string="https://localhost:7076/api/Images/image";
     constructor(private http: HttpClient) { }
     
     add(img: File): Observable<string> {

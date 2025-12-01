@@ -1,34 +1,94 @@
+<!-- 
 <div class="card shadow-lg p-4 my-4">
-    <h2 class="text-center text-primary">{{ currentRecipes.name }}</h2>
-  
-    <img [src]="'https://localhost:7076/Images/' + currentRecipes.img"class="img-fluid rounded mb-3 d-block mx-auto" style="max-height: 300px;" alt="תמונה של המתכון" />
-  
-    <p class="text-muted text-center">{{ currentRecipes.description }}</p>
-  
-    <div class="row text-center my-3">
-      <div class="col-md-4">
-        <strong>⏱ זמן הכנה:</strong> {{ currentRecipes.time }} דקות
-      </div>
-      <div class="col-md-4">
-        <strong>👨‍🍳 רמת קושי:</strong> {{ currentRecipes.difficultyLevel }}
-      </div>
-      <div class="col-md-4">
-        <strong>🍽 כמות:</strong> {{ currentRecipes.quantity }} מנות
-      </div>
+  <h2 class="text-center text-primary">{{ currentRecipe.name }}</h2>
+
+  <img [src]="'https://localhost:7076/Images/' + currentRecipe.image" class="img-fluid rounded mb-3 d-block mx-auto" style="max-height: 300px;" alt="תמונה של המתכון" />
+
+  <p class="text-muted text-center">{{ currentRecipe.description }}</p>
+
+  <div class="row text-center my-3">
+    <div class="col-md-4">
+      <strong>⏱ זמן הכנה:</strong> {{ currentRecipe.time }} דקות
     </div>
-  
-    <hr />
-  
-    <h4 class="text-secondary">📋 הוראות הכנה</h4>
-    <p>{{ currentRecipes.instructions }}</p>
-  
-    <hr />
-  
-    <h4 class="text-secondary">🍜 מרכיבים</h4>
+    <div class="col-md-4">
+      <strong>👨‍🍳 רמת קושי:</strong> {{ currentRecipe.difficultyLevel }}
+    </div>
+    <div class="col-md-4">
+      <strong>🍽 כמות:</strong> {{ currentRecipe.quantity }} מנות
+    </div>
+  </div>
+
+  <hr />
+
+  <h4 class="text-secondary">📋 הוראות הכנה</h4>
+  <p>{{ currentRecipe.instructions }}</p>
+
+  <hr />
+
+  <h4 class="text-secondary">🍜 מרכיבים</h4>
     <ul class="list-group">
       <li class="list-group-currentRecipes" *ngFor="let ingredient of mergedIngredients">
         {{ ingredient.name}} - {{ ingredient.amount }}
       </li>
-    </ul> 
+    </ul>
+</div> -->
+
+<div class="d-flex justify-content-center align-items-center py-5 bg-light" style="min-height: 100vh;">
+  <div class="card shadow-lg p-4" style="max-width: 600px; width: 100%; border-radius: 20px; border: 2px solid #f4a6c0; background-color: #fffafa;">
+    
+    <!-- כותרת -->
+    <h2 class="text-center mb-4 text-danger fw-bold" style="font-family: 'Segoe UI', cursive; letter-spacing: 1px;">
+      {{ currentRecipe.name }}
+    </h2>
+
+    <!-- תמונה -->
+    <img
+      [src]="'https://localhost:7076/Images/' + currentRecipe.img"
+      class="img-fluid rounded mb-4 d-block mx-auto"
+      style="max-height: 300px; border: 2px solid #e0c31f;"
+      alt="תמונה של המתכון"
+    />
+
+    <!-- תיאור -->
+    <p class="text-muted text-center mb-4" style="font-style: italic;">
+      {{ currentRecipe.description }}
+    </p>
+
+    <!-- פרטי מתכון -->
+    <div class="row text-center mb-4">
+      <div class="col-12 mb-2">
+        <span class="badge rounded-pill bg-light text-danger border border-danger px-3 py-2 fw-semibold">
+          ⏱ זמן הכנה: {{ currentRecipe.time }} דקות
+        </span>
+      </div>
+      <div class="col-12 mb-2">
+        <span class="badge rounded-pill bg-light text-danger border border-danger px-3 py-2 fw-semibold">
+          👨‍🍳 רמת קושי: {{ currentRecipe.difficultyLevel }}
+        </span>
+      </div>
+      <div class="col-12">
+        <span class="badge rounded-pill bg-light text-danger border border-danger px-3 py-2 fw-semibold">
+          🍽 כמות: {{ currentRecipe.quantity }} מנות
+        </span>
+      </div>
+    </div>
+
+    <!-- הוראות הכנה -->
+    <h5 class="text-danger fw-bold mt-4 mb-2">📋 הוראות הכנה</h5>
+    <p class="text-body mb-4">{{ currentRecipe.instructions }}</p>
+
+    <!-- מרכיבים -->
+    <h5 class="text-danger fw-bold mb-3">🍜 מרכיבים</h5>
+    <ul class="list-group mb-2">
+      <li
+        class="list-group-item d-flex justify-content-between align-items-center"
+        *ngFor="let ingredient of mergedIngredients"
+        style="background-color: #fff0f5;"
+      >
+        {{ ingredient.name }}
+        <span class="badge bg-danger-subtle text-danger rounded-pill">{{ ingredient.amount }}</span>
+      </li>
+    </ul>
   </div>
-  
+</div>
+
